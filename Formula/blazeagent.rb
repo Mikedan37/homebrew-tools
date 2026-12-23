@@ -8,8 +8,8 @@ class Blazeagent < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.6/blaze-0.2.6-arm64-macos.tar.gz"
-      sha256 "641288a7de8b3270db7378b244b5bcb499906e4e8179ec96e10b81ff9f01c4a1"
+      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.7/blaze-0.2.7-arm64-macos.tar.gz"
+      sha256 "c66a07a6f24548594fb4639e2036b1364e260702255318e91109821f783f4386"
     end
   end
 
