@@ -1,12 +1,12 @@
 class Blazeagent < Formula
   desc "Local-first AI coding agent with deterministic routing"
-  homepage "https://github.com/Mikedan37"
-  version "0.1.0"
+  homepage "https://github.com/Mikedan37/blaze-releases"
+  version "0.2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.1.0/blaze-0.1.0-arm64-macos.tar.gz"
-      sha256 "bc37f5d721aa6b98e94c44ec67e23d08094d32f585740d4d855f16899f5a07fc"
+      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.0/blaze-0.2.0-arm64-macos.tar.gz"
+      sha256 "7142c3f301c1a33e087f0a5ce07c4e641ce6103e58a7913953ad35ac7f2225fb"
     end
   end
 
@@ -23,19 +23,19 @@ class Blazeagent < Formula
 
   def caveats
     <<~EOS
-      Blaze requires Ollama for local AI inference:
-        brew install ollama
-        ollama pull qwen2.5-coder:7b
+      Blaze calls the Anthropic API. Save your key, then restart the service:
+        mkdir -p ~/.blaze
+        printf 'anthropic_api_key=%s\\n' "YOUR_KEY" > ~/.blaze/credentials
+        chmod 600 ~/.blaze/credentials
+        blaze daemon restart
+        blaze doctor
 
-      Or set your Anthropic API key for cloud inference:
-        export ANTHROPIC_API_KEY="your-key"
-
-      The Blaze daemon runs automatically via launchd.
-      To verify: blaze run "your goal" --auto --direct
+      The Blaze daemon runs in the background via launchd.
+      First task: blaze "Create hello.txt with hello world"
     EOS
   end
 
   test do
-    assert_match "blaze", shell_output("#{bin}/blaze --help 2>&1", 0)
+    assert_match "blaze", shell_output("#{bin}/blaze --version 2>&1", 0)
   end
 end
