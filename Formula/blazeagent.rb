@@ -1,12 +1,12 @@
 class Blazeagent < Formula
   desc "Plan, edit and check code changes from a sentence (uses the Anthropic API)"
   homepage "https://github.com/Mikedan37/blaze-releases"
-  version "0.2.2"
+  version "0.2.3"
 
   on_macos do
     on_arm do
-      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.2/blaze-0.2.2-arm64-macos.tar.gz"
-      sha256 "4b692975b04abc1ec04dc4d363ff5adcd84d6cc2cc3ec428676596ff0a609251"
+      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.3/blaze-0.2.3-arm64-macos.tar.gz"
+      sha256 "2c3c709c2fb5569ef6643b169d2790c017c5a249f472d6d77cf9ee29a4f118f1"
     end
   end
 
