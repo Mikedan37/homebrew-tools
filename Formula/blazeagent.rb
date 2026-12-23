@@ -1,12 +1,15 @@
 class Blazeagent < Formula
   desc "Plan, edit and check code changes from a sentence (uses the Anthropic API)"
   homepage "https://github.com/Mikedan37/blaze-releases"
-  version "0.2.5"
+
+  # Apple Silicon only, macOS 15 or later (the binaries are built for it); other Macs get a clear message.
+  depends_on arch: :arm64
+  depends_on macos: :sequoia
 
   on_macos do
     on_arm do
-      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.5/blaze-0.2.5-arm64-macos.tar.gz"
-      sha256 "8935a7a44a07da732a6163de138fb4d9024269261c290312b30ec472a97cf48d"
+      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.6/blaze-0.2.6-arm64-macos.tar.gz"
+      sha256 "641288a7de8b3270db7378b244b5bcb499906e4e8179ec96e10b81ff9f01c4a1"
     end
   end
 
@@ -31,6 +34,6 @@ class Blazeagent < Formula
   end
 
   test do
-    assert_match "blaze", shell_output("#{bin}/blaze --version 2>&1", 0)
+    assert_match "blaze", shell_output("#{bin}/blaze --version 2>&1")
   end
 end
