@@ -13,6 +13,7 @@ class Blazeagent < Formula
   def install
     bin.install "blaze"
     bin.install "blaze-daemon"
+    doc.install "THIRD_PARTY_NOTICES.txt", "PROVENANCE.txt"
   end
 
   def caveats
