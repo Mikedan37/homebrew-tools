@@ -1,36 +1,29 @@
 class Blazeagent < Formula
   desc "Local-first AI coding agent with deterministic routing"
   homepage "https://github.com/Mikedan37/blaze-releases"
-  version "0.2.0"
+  version "0.2.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.0/blaze-0.2.0-arm64-macos.tar.gz"
-      sha256 "7142c3f301c1a33e087f0a5ce07c4e641ce6103e58a7913953ad35ac7f2225fb"
+      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.1/blaze-0.2.1-arm64-macos.tar.gz"
+      sha256 "eecccd5424c1fc98d6f180b720eec079399153f41e2869eb3861490c6b021ff7"
     end
   end
 
   def install
     bin.install "blaze"
     bin.install "blaze-daemon"
-    bin.install "com.blaze.agentdaemon.plist"
-    bin.install "blaze-post-install.sh"
-  end
-
-  def post_install
-    system "#{bin}/blaze-post-install.sh"
   end
 
   def caveats
     <<~EOS
-      Blaze calls the Anthropic API. Save your key, then restart the service:
+      Blaze calls the Anthropic API. Save your key, then install and start the service:
         mkdir -p ~/.blaze
         printf 'anthropic_api_key=%s\\n' "YOUR_KEY" > ~/.blaze/credentials
         chmod 600 ~/.blaze/credentials
-        blaze daemon restart
+        blaze daemon install && blaze daemon start
         blaze doctor
 
-      The Blaze daemon runs in the background via launchd.
       First task: blaze "Create hello.txt with hello world"
     EOS
   end
