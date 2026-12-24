@@ -2,8 +2,8 @@ class Blazeagent < Formula
   desc "Plan, edit and check code changes from a sentence (uses the Anthropic API)"
   homepage "https://github.com/Mikedan37/blaze-releases"
 
-  url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.8/blaze-0.2.8-arm64-macos.tar.gz"
-  sha256 "c8ac843632f7d96d580fa1d1a5b8c1a09a5cb474a001b303fc97bc18cf10576e"
+  url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.9/blaze-0.2.9-arm64-macos.tar.gz"
+  sha256 "3a1a6812ce3c87153a969a15aaae38823ef1b3b0f9b2ef034348af0ceeca8f2b"
 
   # Apple Silicon only, macOS 15 or later (the binaries are built for it); other Macs get a clear message.
   depends_on arch: :arm64
