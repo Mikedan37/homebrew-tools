@@ -2,15 +2,15 @@ class Blazeagent < Formula
   desc "Plan, edit and check code changes from a sentence (uses the Anthropic API)"
   homepage "https://github.com/Mikedan37/blaze-releases"
 
+  url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.8/blaze-0.2.8-arm64-macos.tar.gz"
+  sha256 "c8ac843632f7d96d580fa1d1a5b8c1a09a5cb474a001b303fc97bc18cf10576e"
+
   # Apple Silicon only, macOS 15 or later (the binaries are built for it); other Macs get a clear message.
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
-  # A top-level url, not on_macos/on_arm blocks: a brew running under Rosetta (an Intel terminal) skipped the arm block and
-  # failed with "formula requires at least a URL" before it could say anything useful. With a plain url the formula always
-  # loads, and `depends_on arch: :arm64` above gives the real reason on an Intel Mac.
-  url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.8/blaze-0.2.8-arm64-macos.tar.gz"
-  sha256 "c8ac843632f7d96d580fa1d1a5b8c1a09a5cb474a001b303fc97bc18cf10576e"
+  # The url above is top-level, not inside on_macos/on_arm blocks: a brew running under Rosetta (an Intel terminal)
+  # skipped the arm block and failed with "formula requires at least a URL" before it could give the real reason.
 
   def install
     bin.install "blaze"
