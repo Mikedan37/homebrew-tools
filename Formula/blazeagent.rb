@@ -6,12 +6,11 @@ class Blazeagent < Formula
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
-  on_macos do
-    on_arm do
-      url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.8/blaze-0.2.8-arm64-macos.tar.gz"
-      sha256 "c8ac843632f7d96d580fa1d1a5b8c1a09a5cb474a001b303fc97bc18cf10576e"
-    end
-  end
+  # A top-level url, not on_macos/on_arm blocks: a brew running under Rosetta (an Intel terminal) skipped the arm block and
+  # failed with "formula requires at least a URL" before it could say anything useful. With a plain url the formula always
+  # loads, and `depends_on arch: :arm64` above gives the real reason on an Intel Mac.
+  url "https://github.com/Mikedan37/blaze-releases/releases/download/v0.2.8/blaze-0.2.8-arm64-macos.tar.gz"
+  sha256 "c8ac843632f7d96d580fa1d1a5b8c1a09a5cb474a001b303fc97bc18cf10576e"
 
   def install
     bin.install "blaze"
